@@ -1,0 +1,577 @@
+/*
+ * pSEO Blocks - Minted Terminal Theme
+ * Clean whiteboard + hacker console aesthetic
+ * Paper white base, sunflower yellow CTAs, mint highlights
+ * 
+ * COMPLETE TONE SYSTEM - all required variables + component overrides
+ * 
+ * Tone visual hierarchy (4 tones + mint bonus):
+ *   base   → #FFFFFF  (paper white - primary content)
+ *   alt    → #F5F5F5  (light gray - visual breaks)
+ *   dark   → #0E0E0E  (terminal black - hero, footer)
+ *   accent → sunflower gradient (CTAs, highlights)
+ *   mint   → #79EBD1  (bonus tone - special sections)
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  /* ========================================
+     CORE COLORS - Paper white base
+     ======================================== */
+  --color-bg: #FFFFFF;
+  --color-surface: #FAFAFA;
+  --color-text: #1A1A1A;
+  --color-muted: #555555;
+  --color-border: #E8E8E8;
+  
+  /* Primary - black for key elements */
+  --color-primary: #111111;
+  --color-primary-contrast: #FFFFFF;
+  
+  /* Accent - Electric Sunflower */
+  --color-accent: #FFE60A;
+  --color-accent-light: #FFF04D;
+  --color-accent-dark: #E6CF00;
+  --color-accent-contrast: #111111;
+  
+  /* Mint color */
+  --color-mint: #79EBD1;
+  --color-mint-light: #A5F2E1;
+  --color-mint-dark: #5CD9BC;
+  
+  /* ========================================
+     TONE: ALT - Light gray panels
+     ======================================== */
+  --color-alt-bg: #F5F5F5;
+  --color-alt-text: #1A1A1A;
+  --color-alt-muted: #555555;
+  --color-alt-border: #E8E8E8;
+  --color-alt-card: #FFFFFF;
+  
+  /* ========================================
+     TONE: DARK - Terminal black
+     ======================================== */
+  --color-dark-bg: #0E0E0E;
+  --color-dark-text: #FFFFFF;
+  --color-dark-muted: #888888;
+  --color-dark-border: #2A2A2A;
+  --color-dark-card: #1A1A1A;
+  --color-dark-link: #FFE60A;
+  
+  /* ========================================
+     TONE: ACCENT - Sunflower yellow
+     ======================================== */
+  --color-accent-surface: linear-gradient(180deg, #FFE60A 0%, #FFD700 100%);
+  --color-accent-text: #111111;
+  --color-accent-muted: rgba(17, 17, 17, 0.7);
+  --color-accent-border: rgba(17, 17, 17, 0.15);
+  --color-accent-card: rgba(255, 255, 255, 0.5);
+  
+  /* ========================================
+     TONE: MINT - Bonus tone
+     ======================================== */
+  --color-mint-bg: #79EBD1;
+  --color-mint-text: #111111;
+  --color-mint-muted: #2A7A65;
+  --color-mint-border: rgba(17, 17, 17, 0.1);
+  --color-mint-card: #FFFFFF;
+  
+  /* ========================================
+     BACKGROUND & OVERLAY TOKENS
+     ======================================== */
+  --color-overlay: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.75) 100%);
+  --color-overlay-solid: rgba(0, 0, 0, 0.8);
+  --color-gradient-start: #FFE60A;
+  --color-gradient-end: #79EBD1;
+  --color-shadow: rgba(0, 0, 0, 0.08);
+  
+  /* ========================================
+     TYPOGRAPHY
+     ======================================== */
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+  
+  /* Minted uses mono for labels */
+  --font-label: var(--font-mono);
+  
+  /* Heading style - bold billboard */
+  --heading-weight: 800;
+  --heading-letter-spacing: -0.03em;
+  --heading-gradient: none;
+  --heading-text-fill: currentColor;
+  
+  /* ========================================
+     SPACING & LAYOUT
+     ======================================== */
+  --radius: 1.5rem;
+  --radius-btn: 9999px;
+  --radius-input: 9999px;
+  --radius-tag: 4px;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.1);
+  --container-max: 1140px;
+  --space-section-y: 6rem;
+  --space-card: 1.5rem;
+  --nav-height: 4.5rem;
+  
+  /* ========================================
+     COMPONENT TOKENS
+     ======================================== */
+  --nav-bg: rgba(255, 255, 255, 0.98);
+  --search-input-bg: #FFFFFF;
+  --search-input-border: #E8E8E8;
+  --search-input-focus-border: #FFE60A;
+  --search-input-focus-shadow: 0 0 0 3px rgba(255, 230, 10, 0.2);
+  --search-btn-bg: #111111;
+  --search-btn-text: #FFFFFF;
+  --search-btn-hover-bg: #333333;
+  --popular-link-bg: #F5F5F5;
+  --popular-link-hover-bg: #E8E8E8;
+  --image-tag-bg: rgba(255, 255, 255, 0.9);
+  --image-tag-text: #111111;
+  --image-title-text: #FFFFFF;
+  
+  /* Stats - no gradient, solid color */
+  --stat-gradient: none;
+  --stat-text-fill: #111111;
+  --stat-font: var(--font-mono);
+  
+  /* Timeline */
+  --timeline-number-bg: #FFE60A;
+  --timeline-number-text: #111111;
+  
+  /* Video */
+  --video-border-color: #FFE60A;
+  --video-hover-border-color: var(--color-mint);
+  --video-hover-shadow: 0 12px 48px rgba(0, 0, 0, 0.15);
+  
+  /* Code */
+  --color-code-bg: #0E0E0E;
+  --color-code-text: #FFFFFF;
+  
+  /* Cards - flat with single shadow */
+  --card-border: none;
+  --card-gradient: none;
+  
+  /* Button tokens - Sunflower primary */
+  --btn-primary-bg: #FFE60A;
+  --btn-primary-text: #111111;
+  --btn-primary-border: #FFE60A;
+  --btn-primary-hover-bg: var(--color-accent-light);
+  --btn-primary-shadow: 0 4px 12px rgba(255, 230, 10, 0.4);
+  
+  /* Secondary button - black outline */
+  --btn-secondary-border: #111111;
+  --btn-secondary-text: #111111;
+  --btn-secondary-hover-bg: #111111;
+  --btn-secondary-hover-text: #FFFFFF;
+  
+  /* Link style */
+  --link-decoration: underline;
+  --link-decoration-color: #FFE60A;
+  --link-decoration-thickness: 2px;
+  --link-underline-offset: 3px;
+  
+  /* Tags */
+  --tag-font: var(--font-mono);
+  --tag-transform: uppercase;
+  --tag-letter-spacing: 0.05em;
+  --tag-bg: #F5F5F5;
+  --tag-border: none;
+  
+  /* Theme extras */
+  --scrollbar-track: #FFFFFF;
+  --scrollbar-thumb: #E8E8E8;
+  --scrollbar-thumb-hover: #CCCCCC;
+  --selection-bg: #FFE60A;
+  --selection-text: #111111;
+  
+  /* Promo strip - black text on yellow button */
+  --promo-btn-bg: #FFE60A;
+  --promo-btn-text: #111111;
+  --promo-btn-hover-bg: var(--color-accent-light);
+  --promo-text-color: #111111;
+  
+  /* Linkbar - black text on white */
+  --linkbar-text: #111111;
+  --linkbar-hover: #333333;
+  
+  /* Callout tokens */
+  --callout-tip: #10b981;
+  --callout-tip-bg: rgba(16, 185, 129, 0.12);
+  --callout-warning: #f59e0b;
+  --callout-warning-bg: rgba(245, 158, 11, 0.12);
+  --callout-note: #3b82f6;
+  --callout-note-bg: rgba(59, 130, 246, 0.12);
+  
+  /* ========================================
+     TONE-SPECIFIC BUTTON VARIABLES
+     ======================================== */
+  /* Dark tone buttons - sunflower on black */
+  --dark-btn-primary-bg: #FFE60A;
+  --dark-btn-primary-text: #111111;
+  --dark-btn-secondary-border: #FFFFFF;
+  --dark-btn-secondary-text: #FFFFFF;
+  --dark-stat-text-fill: #FFFFFF;
+  
+  /* Mint tone buttons - black on mint */
+  --mint-btn-primary-bg: #111111;
+  --mint-btn-primary-text: #FFFFFF;
+  --mint-btn-primary-hover-bg: #333333;
+  
+  /* Accent tone buttons - black on sunflower (need contrast) */
+  --accent-btn-primary-bg: #111111;
+  --accent-btn-primary-text: #FFFFFF;
+}
+
+/* ========================================
+   TONE-SPECIFIC BUTTON OVERRIDES
+   Use :not([data-bg="gradient"]) so gradient rules can win
+   ======================================== */
+
+/* BASE tone - sunflower buttons on white */
+.block[data-tone="base"] .btn--primary,
+.block:not([data-tone]) .btn--primary {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text) !important;
+  border-color: var(--btn-primary-border);
+}
+
+.block[data-tone="base"] .btn--primary:hover,
+.block:not([data-tone]) .btn--primary:hover {
+  background: var(--btn-primary-hover-bg);
+}
+
+/* ALT tone - same as base */
+.block[data-tone="alt"] .btn--primary {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text) !important;
+  border-color: var(--btn-primary-border);
+}
+
+/* DARK tone - sunflower buttons on black (ONLY when not gradient) */
+.block[data-tone="dark"]:not([data-bg="gradient"]) .btn--primary {
+  background: var(--dark-btn-primary-bg);
+  color: var(--dark-btn-primary-text) !important;
+  border-color: var(--dark-btn-primary-bg);
+}
+
+.block[data-tone="dark"]:not([data-bg="gradient"]) .btn--primary:hover {
+  background: var(--color-accent-light);
+  border-color: var(--color-accent-light);
+}
+
+.block[data-tone="dark"]:not([data-bg="gradient"]) .btn--secondary {
+  border-color: var(--dark-btn-secondary-border);
+  color: var(--dark-btn-secondary-text) !important;
+}
+
+.block[data-tone="dark"]:not([data-bg="gradient"]) .btn--secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Dark tone search button */
+.block[data-tone="dark"]:not([data-bg="gradient"]) .search-input__btn {
+  background: var(--dark-btn-primary-bg);
+  color: var(--dark-btn-primary-text) !important;
+}
+
+/* ACCENT tone - black buttons on sunflower (ONLY when not gradient) */
+.block[data-tone="accent"]:not([data-bg="gradient"]) .btn--primary {
+  background: var(--accent-btn-primary-bg);
+  color: var(--accent-btn-primary-text) !important;
+  border-color: var(--accent-btn-primary-bg);
+}
+
+.block[data-tone="accent"]:not([data-bg="gradient"]) .btn--primary:hover {
+  background: #333333;
+  border-color: #333333;
+}
+
+.block[data-tone="accent"]:not([data-bg="gradient"]) .btn--secondary {
+  border-color: #111111;
+  color: #111111 !important;
+}
+
+/* MINT tone - black buttons on mint */
+.block[data-tone="mint"]:not([data-bg="gradient"]) .btn--primary {
+  background: var(--mint-btn-primary-bg);
+  color: var(--mint-btn-primary-text) !important;
+  border-color: var(--mint-btn-primary-bg);
+}
+
+.block[data-tone="mint"]:not([data-bg="gradient"]) .btn--primary:hover {
+  background: var(--mint-btn-primary-hover-bg);
+  border-color: var(--mint-btn-primary-hover-bg);
+}
+
+.block[data-tone="mint"]:not([data-bg="gradient"]) .btn--secondary {
+  border-color: #111111;
+  color: #111111 !important;
+}
+
+/* ========================================
+   GRADIENT BACKGROUND OVERRIDES
+   The gradient is sunflower→mint (light colors)
+   Text needs to be DARK for readability
+   ======================================== */
+
+.block[data-bg="gradient"] {
+  --surface-text: #111111;
+  --surface-muted: rgba(17, 17, 17, 0.7);
+}
+
+/* All text on gradient - dark */
+.block[data-bg="gradient"] .block__eyebrow {
+  color: #111111 !important;
+}
+
+.block[data-bg="gradient"] .hero__subtitle {
+  color: rgba(17, 17, 17, 0.8) !important;
+}
+
+.block[data-bg="gradient"] .footer-cta__eyebrow {
+  color: #111111 !important;
+}
+
+.block[data-bg="gradient"] .footer-cta__subtitle {
+  color: rgba(17, 17, 17, 0.8) !important;
+}
+
+.block[data-bg="gradient"] .footer-cta__feature-desc {
+  color: rgba(17, 17, 17, 0.7) !important;
+}
+
+/* Gradient buttons - BLACK bg with white text (because gradient is light) */
+.block[data-bg="gradient"] .btn--primary {
+  background: #111111 !important;
+  color: #FFFFFF !important;
+  border-color: #111111 !important;
+}
+
+.block[data-bg="gradient"] .btn--primary:hover {
+  background: #333333 !important;
+  border-color: #333333 !important;
+}
+
+.block[data-bg="gradient"] .btn--secondary {
+  border-color: #111111 !important;
+  color: #111111 !important;
+  background: transparent !important;
+}
+
+.block[data-bg="gradient"] .btn--secondary:hover {
+  background: rgba(17, 17, 17, 0.1) !important;
+}
+
+/* Links on gradient - dark */
+.block[data-bg="gradient"] a:not(.btn) {
+  color: #111111;
+}
+
+.block[data-bg="gradient"] a:not(.btn):hover {
+  color: #333333;
+}
+
+/* Search button on gradient */
+.block[data-bg="gradient"] .search-input__btn {
+  background: #111111 !important;
+  color: #FFFFFF !important;
+}
+
+/* ========================================
+   EYEBROW COLOR OVERRIDES
+   ======================================== */
+
+/* Base/Alt tones - BLACK eyebrow on white (yellow is unreadable) */
+.block[data-tone="base"] .block__eyebrow,
+.block[data-tone="alt"] .block__eyebrow,
+.block:not([data-tone]) .block__eyebrow {
+  color: #111111;
+}
+
+/* Category labels in cards - black on white */
+.block[data-tone="base"] .prompt-card__category,
+.block[data-tone="alt"] .prompt-card__category,
+.block:not([data-tone]) .prompt-card__category {
+  color: #111111;
+}
+
+/* ========================================
+   PROMO STRIP OVERRIDES
+   blocks.css line 2645: .promo-strip__text { color: var(--color-accent); }
+   blocks.css line 2655: .promo-strip__btn { color: #fff; }
+   Both are unreadable with yellow accent - override to black
+   ======================================== */
+
+/* Promo strip text - override yellow to black */
+.promo-strip .promo-strip__content .promo-strip__text {
+  color: #111111 !important;
+}
+
+.promo-strip__text {
+  color: #111111 !important;
+}
+
+a.promo-strip .promo-strip__text {
+  color: #111111 !important;
+}
+
+/* Promo strip button - override white to black */
+.promo-strip .promo-strip__btn {
+  color: #111111 !important;
+}
+
+a.promo-strip .promo-strip__btn {
+  color: #111111 !important;
+}
+
+.promo-strip__btn {
+  color: #111111 !important;
+}
+
+.promo-strip__btn span {
+  color: #111111 !important;
+}
+
+.promo-strip__btn svg {
+  stroke: #111111 !important;
+}
+
+/* ========================================
+   LINKBAR OVERRIDES  
+   blocks.css line 2891: .linkbar:hover .linkbar__text { color: var(--color-accent); }
+   Yellow on hover is unreadable - keep black
+   ======================================== */
+
+.linkbar .linkbar__text {
+  color: #111111 !important;
+}
+
+.linkbar:hover .linkbar__text {
+  color: #333333 !important;
+  text-decoration-color: #FFE60A !important;
+}
+
+a.linkbar .linkbar__text {
+  color: #111111 !important;
+}
+
+a.linkbar:hover .linkbar__text {
+  color: #333333 !important;
+}
+
+/* ========================================
+   PROSE LINK OVERRIDES
+   ======================================== */
+
+.prose a,
+.prose a:visited {
+  color: #111111;
+  text-decoration-color: #FFE60A;
+}
+
+.prose a:hover {
+  color: #333333;
+}
+
+/* Dark tone - sunflower eyebrow on black */
+.block[data-tone="dark"]:not([data-bg="gradient"]) .block__eyebrow {
+  color: #FFE60A;
+}
+
+.block[data-tone="dark"]:not([data-bg="gradient"]) .footer-cta__eyebrow {
+  color: #FFE60A;
+}
+
+/* Accent tone - dark eyebrow on sunflower (ONLY when not gradient) */
+.block[data-tone="accent"]:not([data-bg="gradient"]) .block__eyebrow {
+  color: #111111;
+}
+
+.block[data-tone="accent"]:not([data-bg="gradient"]) .footer-cta__eyebrow {
+  color: #111111;
+}
+
+/* Mint tone - dark eyebrow on mint */
+.block[data-tone="mint"] .block__eyebrow {
+  color: #111111;
+}
+
+/* ========================================
+   SEARCH INPUT TEXT FIXES
+   When search input is on dark background,
+   the white input field needs dark text
+   ======================================== */
+
+.block[data-tone="dark"] .search-input__input {
+  color: #1A1A1A;
+}
+
+.block[data-tone="dark"] .search-input__input::placeholder {
+  color: #555555;
+}
+
+/* ========================================
+   CARD STYLING PER TONE
+   ======================================== */
+
+/* Base/Alt - white cards with subtle shadow */
+.block[data-tone="base"] .card,
+.block[data-tone="alt"] .card,
+.block:not([data-tone]) .card {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow);
+}
+
+/* Dark tone - dark cards */
+.block[data-tone="dark"]:not([data-bg="gradient"]) .card {
+  background: var(--color-dark-card);
+  border: 1px solid var(--color-dark-border);
+}
+
+/* Accent tone - semi-transparent cards */
+.block[data-tone="accent"]:not([data-bg="gradient"]) .card {
+  background: var(--color-accent-card);
+  border: 1px solid var(--color-accent-border);
+}
+
+/* Mint tone - white cards on mint */
+.block[data-tone="mint"] .card {
+  background: var(--color-mint-card);
+  border: 1px solid var(--color-mint-border);
+}
+
+/* ========================================
+   BREAKOUT CTA STYLING
+   ======================================== */
+
+.breakout-cta .btn--primary {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text) !important;
+  border-color: var(--btn-primary-border);
+}
+
+.block[data-tone="dark"]:not([data-bg="gradient"]) .breakout-cta .btn--primary {
+  background: var(--dark-btn-primary-bg);
+  color: var(--dark-btn-primary-text) !important;
+  border-color: var(--dark-btn-primary-bg);
+}
+
+.block[data-tone="mint"] .breakout-cta .btn--primary {
+  background: var(--mint-btn-primary-bg);
+  color: var(--mint-btn-primary-text) !important;
+  border-color: var(--mint-btn-primary-bg);
+}
+
+/* ========================================
+   EXPLICIT BUTTON TEXT COLOR
+   Ensures button text is always correct
+   ======================================== */
+
+.btn--primary {
+  color: var(--btn-primary-text) !important;
+}

@@ -1,0 +1,485 @@
+/*
+ * pSEO Blocks - Midnight Mapper Theme
+ * Orbital urbanism - nocturnal city grids, LEO satellite scans, stealth-tech dashboards
+ * Velvet-midnight canvas with Pulse-Green, Pulse-Magenta, Pulse-Amber accents
+ * COMPLETE TONE SYSTEM - all required variables defined
+ * 
+ * Tone visual hierarchy (4 tones):
+ *   base   → #0D111F  (velvet midnight - primary content)
+ *   alt    → #1A2035  (slate panels - visual breaks)
+ *   dark   → #070A13  (deepest navy - hero, footer)
+ *   accent → green-to-magenta gradient (CTAs, highlights)
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+  /* ========================================
+     CORE COLORS - Velvet midnight base
+     ======================================== */
+  --color-bg: #0D111F;
+  --color-surface: #141928;
+  --color-text: #E8ECF4;
+  --color-muted: #8A94A8;
+  --color-border: rgba(255, 255, 255, 0.06);
+  
+  /* Primary - Pulse Green (for buttons, CTAs) */
+  --color-primary: #19F58D;
+  --color-primary-contrast: #070A13;
+  
+  /* Accent - Pulse Magenta (for highlights) */
+  --color-accent: #E44888;
+  --color-accent-light: #F06AA0;
+  --color-accent-dark: #C83A72;
+  --color-accent-contrast: #FFFFFF;
+  
+  /* Status colors */
+  --color-warning: #FFB547;
+  --color-error: #FF4D6A;
+  --color-info: #4BC6FF;
+  
+  /* ========================================
+     TONE: BASE (velvet midnight - primary content)
+     Background: #0D111F - deep blue-black
+     ======================================== */
+  /* These are the defaults via --color-* vars above */
+  
+  /* ========================================
+     TONE: ALT (slate panels - visual breaks)
+     Background: #1A2035 - lighter navy panels
+     Use for: feature sections, galleries, alternating content
+     ======================================== */
+  --color-alt-bg: #1A2035;
+  --color-alt-text: #E8ECF4;
+  --color-alt-muted: #8A94A8;
+  --color-alt-border: rgba(255, 255, 255, 0.08);
+  --color-alt-card: #222940;
+  --color-alt-link: #19F58D;
+  
+  /* ========================================
+     TONE: DARK (deepest navy - immersive areas)
+     Background: #070A13 - near black
+     Use for: hero sections, footer, dramatic areas
+     ======================================== */
+  --color-dark-bg: #070A13;
+  --color-dark-text: #E8ECF4;
+  --color-dark-muted: #6B7489;
+  --color-dark-border: rgba(255, 255, 255, 0.04);
+  --color-dark-card: #0D111F;
+  --color-dark-link: #3DFFA5;
+  
+  /* ========================================
+     TONE: ACCENT (green-magenta gradient - CTAs)
+     Background: pulse green to magenta gradient
+     Use for: footer CTA, post headers, conversion areas
+     ======================================== */
+  --color-accent-surface: linear-gradient(135deg, #19F58D 0%, #E44888 100%);
+  --color-accent-text: #FFFFFF;
+  --color-accent-muted: rgba(255, 255, 255, 0.85);
+  --color-accent-border: rgba(255, 255, 255, 0.2);
+  --color-accent-card: rgba(255, 255, 255, 0.1);
+  --color-accent-eyebrow: rgba(255, 255, 255, 0.9);
+  
+  /* ========================================
+     BACKGROUND & OVERLAY TOKENS
+     ======================================== */
+  --color-overlay: linear-gradient(180deg, rgba(13, 17, 31, 0.7) 0%, rgba(7, 10, 19, 0.95) 100%);
+  --color-overlay-solid: rgba(7, 10, 19, 0.9);
+  --color-gradient-start: #19F58D;
+  --color-gradient-end: #E44888;
+  --color-shadow: rgba(25, 245, 141, 0.08);
+  
+  /* ========================================
+     TYPOGRAPHY
+     ======================================== */
+  --font-body: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-heading: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'SF Mono', 'Fira Code', monospace;
+  
+  /* Heading styles - gradient glow */
+  --heading-weight: 600;
+  --heading-gradient: linear-gradient(135deg, #19F58D 0%, #4BC6FF 100%);
+  --heading-text-fill: transparent;
+  
+  /* ========================================
+     SPACING & LAYOUT
+     ======================================== */
+  --radius: 12px;
+  --radius-input: 20px;
+  --radius-tag: 6px;
+  --radius-btn: 20px;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.4), 0 0 24px rgba(25, 245, 141, 0.08);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.5), 0 0 48px rgba(25, 245, 141, 0.12);
+  --container-max: 1400px;
+  --space-section-y: 5rem;
+  --space-card: 1.5rem;
+  --nav-height: 4rem;
+  
+  /* ========================================
+     COMPONENT TOKENS - BUTTONS
+     ======================================== */
+  
+  /* Primary button - pulse green glow */
+  --btn-primary-bg: #19F58D;
+  --btn-primary-text: #070A13;
+  --btn-primary-border: #19F58D;
+  --btn-primary-hover-bg: #3DFFA5;
+  --btn-primary-shadow: 0 4px 20px rgba(25, 245, 141, 0.35);
+  
+  /* Secondary button - green outline */
+  --btn-secondary-bg: transparent;
+  --btn-secondary-text: #19F58D;
+  --btn-secondary-border: #19F58D;
+  --btn-secondary-hover-bg: rgba(25, 245, 141, 0.1);
+  --btn-secondary-hover-border: #3DFFA5;
+  --btn-secondary-hover-text: #3DFFA5;
+  
+  /* Dark tone buttons - magenta on deepest dark */
+  --dark-btn-primary-bg: #E44888;
+  --dark-btn-primary-text: #FFFFFF;
+  --dark-btn-secondary-border: #E44888;
+  --dark-btn-secondary-text: #E44888;
+  
+  /* Accent tone buttons - white on gradient */
+  --accent-btn-primary-bg: #FFFFFF;
+  --accent-btn-primary-text: #E44888;
+  --accent-btn-secondary-border: rgba(255, 255, 255, 0.6);
+  --accent-btn-secondary-text: #FFFFFF;
+  
+  /* ========================================
+     COMPONENT TOKENS - NAVIGATION
+     ======================================== */
+  --nav-bg: rgba(13, 17, 31, 0.9);
+  --nav-border: rgba(255, 255, 255, 0.04);
+  
+  /* ========================================
+     COMPONENT TOKENS - SEARCH & INPUTS
+     ======================================== */
+  --search-input-bg: #141928;
+  --search-input-border: rgba(255, 255, 255, 0.08);
+  --search-input-focus-border: #19F58D;
+  --search-input-focus-shadow: 0 0 0 3px rgba(25, 245, 141, 0.2), 0 0 24px rgba(25, 245, 141, 0.15);
+  --search-btn-bg: #19F58D;
+  --search-btn-text: #070A13;
+  --search-btn-hover-bg: #3DFFA5;
+  
+  /* Popular links */
+  --popular-link-bg: rgba(25, 245, 141, 0.1);
+  --popular-link-hover-bg: rgba(25, 245, 141, 0.18);
+  
+  /* ========================================
+     COMPONENT TOKENS - CARDS & IMAGES
+     ======================================== */
+  --card-gradient: linear-gradient(145deg, #141928 0%, #0D111F 100%);
+  --card-bg: #141928;
+  --image-tag-bg: rgba(13, 17, 31, 0.85);
+  --image-tag-text: #FFFFFF;
+  --image-title-text: #FFFFFF;
+  --image-overlay-gradient: linear-gradient(180deg, transparent 40%, rgba(7, 10, 19, 0.95) 100%);
+  
+  /* ========================================
+     COMPONENT TOKENS - STATS & TRUST BAR
+     ======================================== */
+  --stat-font: var(--font-mono);
+  --stat-gradient: linear-gradient(135deg, #19F58D 0%, #4BC6FF 100%);
+  --stat-text-fill: transparent;
+  --dark-stat-text-fill: transparent;
+  
+  /* ========================================
+     COMPONENT TOKENS - VIDEO
+     ======================================== */
+  --video-border-color: #19F58D;
+  --video-hover-border-color: #E44888;
+  --video-glow: 0 0 32px rgba(25, 245, 141, 0.25);
+  --video-hover-shadow: 0 0 40px rgba(228, 72, 136, 0.25);
+  
+  /* ========================================
+     COMPONENT TOKENS - TIMELINE
+     ======================================== */
+  --timeline-line-gradient: linear-gradient(180deg, #0D111F 0%, #19F58D 50%, #0D111F 100%);
+  --timeline-number-bg: #E44888;
+  --timeline-number-text: #FFFFFF;
+  
+  /* ========================================
+     COMPONENT TOKENS - CODE BLOCKS
+     ======================================== */
+  --color-code-bg: #070A13;
+  --color-code-text: #19F58D;
+  --color-code-border: rgba(25, 245, 141, 0.15);
+  
+  /* ========================================
+     COMPONENT TOKENS - CALLOUTS
+     ======================================== */
+  --callout-tip: #19F58D;
+  --callout-tip-bg: rgba(25, 245, 141, 0.12);
+  --callout-warning: #FFB547;
+  --callout-warning-bg: rgba(255, 181, 71, 0.12);
+  --callout-note: #4BC6FF;
+  --callout-note-bg: rgba(75, 198, 255, 0.12);
+  
+  /* ========================================
+     COMPONENT TOKENS - TAGS
+     ======================================== */
+  --tag-font: var(--font-mono);
+  --tag-transform: uppercase;
+  --tag-letter-spacing: 0.05em;
+  
+  /* ========================================
+     THEME EXTRAS
+     ======================================== */
+  --scrollbar-track: #0D111F;
+  --scrollbar-thumb: #1A2035;
+  --scrollbar-thumb-hover: #19F58D;
+  --selection-bg: rgba(25, 245, 141, 0.3);
+  --selection-text: #FFFFFF;
+  
+  /* Hero button glow */
+  --hero-btn-glow: 0 4px 24px rgba(25, 245, 141, 0.4);
+}
+
+/* ========================================
+   TONE-SPECIFIC BUTTON OVERRIDES
+   ======================================== */
+
+/* Buttons on DARK tone - magenta on deepest dark (only when NOT on gradient) */
+.block[data-tone="dark"]:not([data-bg="gradient"]) .btn--primary {
+  background: var(--dark-btn-primary-bg);
+  color: var(--dark-btn-primary-text) !important;
+  border-color: var(--dark-btn-primary-bg);
+}
+
+.block[data-tone="dark"]:not([data-bg="gradient"]) .btn--primary:hover {
+  background: #F06AA0;
+  box-shadow: 0 4px 20px rgba(228, 72, 136, 0.4);
+}
+
+.block[data-tone="dark"]:not([data-bg="gradient"]) .btn--secondary {
+  border-color: var(--dark-btn-secondary-border);
+  color: var(--dark-btn-secondary-text) !important;
+}
+
+.block[data-tone="dark"]:not([data-bg="gradient"]) .btn--secondary:hover {
+  background: rgba(228, 72, 136, 0.1);
+}
+
+/* Buttons on ACCENT tone - white on gradient (only when NOT on gradient bg) */
+.block[data-tone="accent"]:not([data-bg="gradient"]) .btn--primary {
+  background: var(--accent-btn-primary-bg);
+  color: var(--accent-btn-primary-text) !important;
+  border-color: var(--accent-btn-primary-bg);
+}
+
+.block[data-tone="accent"]:not([data-bg="gradient"]) .btn--primary:hover {
+  background: #F0F0F5;
+  box-shadow: 0 4px 16px rgba(255, 255, 255, 0.3);
+}
+
+.block[data-tone="accent"]:not([data-bg="gradient"]) .btn--secondary {
+  border-color: var(--accent-btn-secondary-border);
+  color: var(--accent-btn-secondary-text) !important;
+}
+
+.block[data-tone="accent"]:not([data-bg="gradient"]) .btn--secondary:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: #FFFFFF;
+}
+
+/* ========================================
+   CARD STYLING - GLOW EFFECT
+   ======================================== */
+
+.card {
+  background: var(--card-gradient);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(25, 245, 141, 0.25);
+  transform: translateY(-2px);
+}
+
+/* Cards on alt tone */
+.block[data-tone="alt"] .card {
+  background: linear-gradient(145deg, #222940 0%, #1A2035 100%);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Cards on dark tone */
+.block[data-tone="dark"] .card {
+  background: linear-gradient(145deg, #0D111F 0%, #070A13 100%);
+  border-color: rgba(255, 255, 255, 0.04);
+}
+
+/* Cards on accent tone */
+.block[data-tone="accent"] .card {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+}
+
+/* ========================================
+   GRADIENT BACKGROUND TEXT OVERRIDES
+   When data-bg="gradient" is applied, text must be readable
+   on the green-magenta gradient (WHITE text)
+   ======================================== */
+
+.block[data-bg="gradient"] {
+  --surface-text: #FFFFFF;
+  --surface-muted: rgba(255, 255, 255, 0.85);
+}
+
+/* Override gradient heading text on gradient backgrounds - must be solid white */
+.block[data-bg="gradient"] h1,
+.block[data-bg="gradient"] h2,
+.block[data-bg="gradient"] h3,
+.block[data-bg="gradient"] .hero__title,
+.block[data-bg="gradient"] .search-section__title,
+.block[data-bg="gradient"] .footer-cta__title {
+  background: none !important;
+  -webkit-background-clip: unset !important;
+  background-clip: unset !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  color: #FFFFFF !important;
+}
+
+.block[data-bg="gradient"] .block__eyebrow {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.block[data-bg="gradient"] .hero__subtitle {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.block[data-bg="gradient"] .search-section__subtitle {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.block[data-bg="gradient"] .footer-cta__eyebrow {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.block[data-bg="gradient"] .footer-cta__subtitle {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.block[data-bg="gradient"] .footer-cta__feature-title {
+  color: #FFFFFF;
+}
+
+.block[data-bg="gradient"] .footer-cta__feature-desc {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Buttons on gradient backgrounds - WHITE for contrast */
+.block[data-bg="gradient"] .btn--primary {
+  background: #FFFFFF !important;
+  color: #E44888 !important;
+  border-color: #FFFFFF !important;
+}
+
+.block[data-bg="gradient"] .btn--primary:hover {
+  background: #F0F0F5 !important;
+  box-shadow: 0 4px 16px rgba(255, 255, 255, 0.3);
+}
+
+.block[data-bg="gradient"] .btn--secondary {
+  background: transparent !important;
+  border-color: rgba(255, 255, 255, 0.6) !important;
+  color: #FFFFFF !important;
+}
+
+.block[data-bg="gradient"] .btn--secondary:hover {
+  background: rgba(255, 255, 255, 0.15) !important;
+  border-color: #FFFFFF !important;
+}
+
+/* Links on gradient backgrounds */
+.block[data-bg="gradient"] a:not(.btn) {
+  color: #FFFFFF;
+}
+
+/* huge_image subtitle on gradient */
+.block[data-bg="gradient"] .huge-image__subtitle {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ========================================
+   ACCENT TONE TEXT OVERRIDES
+   (only when NOT combined with gradient bg)
+   ======================================== */
+
+.block[data-tone="accent"]:not([data-bg="gradient"]) .block__eyebrow {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.block[data-tone="accent"]:not([data-bg="gradient"]) .footer-cta__eyebrow {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.block[data-tone="accent"]:not([data-bg="gradient"]) .footer-cta__feature-desc {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ========================================
+   DARK TONE TEXT OVERRIDES
+   Magenta eyebrow on deepest backgrounds (only when NOT on gradient)
+   ======================================== */
+
+.block[data-tone="dark"]:not([data-bg="gradient"]) .block__eyebrow {
+  color: #E44888;
+}
+
+/* ========================================
+   BASE/ALT TONE EYEBROW OVERRIDE
+   Pulse Green eyebrow on base/alt backgrounds
+   ======================================== */
+
+.block[data-tone="base"] .block__eyebrow,
+.block:not([data-tone]) .block__eyebrow {
+  color: #19F58D;
+}
+
+.block[data-tone="alt"] .block__eyebrow {
+  color: #19F58D;
+}
+
+/* ========================================
+   NAVIGATION STYLING
+   ======================================== */
+
+.block--navbar {
+  background: var(--nav-bg);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--nav-border);
+}
+
+/* ========================================
+   BUTTON STYLING - EXPLICIT OVERRIDES
+   Ensure buttons always have correct colors
+   ======================================== */
+
+.btn--primary {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text) !important;
+  border-color: var(--btn-primary-border);
+}
+
+.btn--secondary {
+  background: var(--btn-secondary-bg);
+  color: var(--btn-secondary-text);
+  border-color: var(--btn-secondary-border);
+}
+
+/* Breakout CTA buttons - pulse green on dark backgrounds */
+.breakout-cta .btn--primary {
+  background: #19F58D;
+  color: #070A13 !important;
+  border-color: #19F58D;
+}
+
+.breakout-cta .btn--primary:hover {
+  background: #3DFFA5;
+}
